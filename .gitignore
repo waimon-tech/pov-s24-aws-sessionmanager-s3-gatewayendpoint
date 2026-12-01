@@ -3,9 +3,11 @@
 .terraform/
 *.tfstate
 *.tfstate.*
-crash.log
-crash.*.log
 *.tfplan
+crash.log
+
+# Keep provider lock file
+!.terraform.lock.hcl
 
 # Sensitive files
 *.tfvars
@@ -17,10 +19,6 @@ crash.*.log
 .aws/
 *.pem
 *.key
-
-# OS / Editor
-.DS_Store
-.vscode/
 
 # Logs
 *.log

@@ -411,7 +411,17 @@ The browser communicates with the local forwarded port, and the Session Manager 
 
 ## 10. Testing and Verification
 
-### Verify SSM Agent
+### Verify SSM session 
+
+```bash
+session start
+aws ssm start-session \
+  --target [instance-id] \
+  --region ap-northeast-3 \
+  --profile lesson-prod-admin
+```
+
+### Verify SSM Agent Status
 
 ```bash
 sudo systemctl status amazon-ssm-agent
@@ -457,7 +467,7 @@ Run from Account EC2:
 curl http://STATEMENT_PRIVATE_IP:9003
 ```
 
-### Verify Session Manager
+### Verify Session Manager in PC Terminal
 
 ```bash
 aws ssm describe-instance-information \
