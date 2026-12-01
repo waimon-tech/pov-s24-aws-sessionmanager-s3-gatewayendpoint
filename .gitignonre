@@ -1,0 +1,26 @@
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+
+# Sensitive files
+*.tfvars
+*.tfvars.json
+.env
+.env.*
+
+# AWS credentials
+.aws/
+*.pem
+*.key
+
+# OS / Editor
+.DS_Store
+.vscode/
+
+# Logs
+*.log
