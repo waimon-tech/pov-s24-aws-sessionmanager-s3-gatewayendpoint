@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-This lab demonstrates how to build custom AWS AMIs using Packer, deploy three private EC2 instances, install AWS Systems Manager Agent through an S3 Gateway Endpoint, and establish secure access using AWS Systems Manager Session Manager.
+This repository demonstrates how to set up AWS Systems Manager Session Manager for secure shell access to private EC2 instances without requiring SSH keys, bastion hosts, or direct internet connectivity. The infrastructure is built using Terraform and showcases best practices for secure, private instance management in AWS.
 
 The lab also demonstrates service-to-service communication between Customer, Account, and Statement applications using private IP addresses.
 
@@ -411,7 +411,7 @@ The browser communicates with the local forwarded port, and the Session Manager 
 
 ## 10. Testing and Verification
 
-### Verify SSM session 
+### Verify connecting SSM session to instance
 
 ```bash
 session start
@@ -514,16 +514,12 @@ This lab demonstrates a complete private application deployment using AWS infras
 
 ---
 
-## 13. Architecture Diagram
+## What This Repository Is About
 
-The complete architecture diagram covers:
+This project provides a complete infrastructure-as-code solution for:
 
-- Developer Laptop and Session Manager Plugin.
-- SSM Public API Endpoint and Public ssmmessages Endpoint.
-- AWS Systems Manager.
-- Three private EC2 instances.
-- Customer, Account, and Statement Security Groups.
-- S3 Gateway Endpoint and Amazon S3.
-- SSM Interface VPC Endpoints.
-- IAM Instance Profile.
-- Application communication and SSM connection flows.
+- **Secure Remote Access**: Connect to private EC2 instances using AWS Session Manager without exposing them to the internet
+- **Zero Trust Architecture**: No SSH keys, no bastion hosts, no direct internet access required
+- **Custom AMI Integration**: Demonstrates how to install SSM Agent on custom AMIs that don't have it pre-installed
+- **VPC Endpoints**: Private connectivity to AWS services without internet gateway dependency
+- **S3 Gateway Endpoint**: Cost-effective S3 access for downloading SSM Agent packages
