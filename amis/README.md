@@ -89,7 +89,7 @@ aws ec2 describe-images \
 aws ec2 describe-images \
   --owners self \
   --region ap-northeast-3 \
-  --filters "Name=name,Values=hc-*" \
+  --filters "Name=name,Values=lab-*" \
   --query "Images[*].[ImageId,Name]" \
   --output table
 ```
@@ -97,19 +97,24 @@ aws ec2 describe-images \
 **Step 2: Deregister all project AMIs.**
 
 ```bash
-REGION="ap-northeast-3"
+REGION=ap-northeast-3
+PROFILE=lesson-prod-admin
 
-for AMI in $(aws ec2 describe-images \
+AMI_IDS=$(aws ec2 describe-images \
   --owners self \
   --region "$REGION" \
   --filters "Name=name,Values=lab-*" \
-  --query "Images[*].ImageId" \
-  --output text); do
+  --query 'Images[*].ImageId' \
+  --output text \
+  --profile "$PROFILE")
+
+for AMI_ID in $AMI_IDS; do
+  echo "Deregistering: $AMI_ID"
 
   aws ec2 deregister-image \
-    --image-id "$AMI" \
-    --region "$REGION"
-
+    --image-id "$AMI_ID" \
+    --region "$REGION" \
+    --profile "$PROFILE"
 done
 ```
 
@@ -123,15 +128,31 @@ Check snapshots:
 aws ec2 describe-snapshots \
   --owner-ids self \
   --region ap-northeast-3 \
-  --output table
+  --query 'Snapshots[*].[SnapshotId,Description]' \
+  --output table \
+  --profile lesson-prod-admin
 ```
 
 Delete the snapshots that are no longer needed:
 
 ```bash
-aws ec2 delete-snapshot \
-  --snapshot-id snap-xxxxxxxx \
-  --region ap-northeast-3
+REGION=ap-northeast-3
+PROFILE=lesson-prod-admin
+
+SNAPSHOT_IDS=$(aws ec2 describe-snapshots \
+  --owner-ids self \
+  --region "$REGION" \
+  --query 'Snapshots[*].SnapshotId' \
+  --output text \
+  --profile "$PROFILE")
+
+for SNAP_ID in $SNAPSHOT_IDS; do
+  echo "Deleting $SNAP_ID"
+  aws ec2 delete-snapshot \
+    --snapshot-id "$SNAP_ID" \
+    --region "$REGION" \
+    --profile "$PROFILE"
+done
 ```
 
 **Step 4: Verify cleanup.**
@@ -140,8 +161,10 @@ aws ec2 delete-snapshot \
 aws ec2 describe-images \
   --owners self \
   --region ap-northeast-3 \
-  --filters "Name=name,Values=hc-*" \
-  --output table
+  --filters "Name=name,Values=lab-*" \
+  --query 'Images[*].[ImageId,Name]' \
+  --output table \
+  --profile lesson-prod-admin
 ```
 
 ## 8. Important Notes
